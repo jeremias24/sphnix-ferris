@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src=".github/social-preview.png" alt="Sphnix Ferris: React 19 + Laravel for Rust starter kit" width="100%">
+
 # Sphnix Ferris
 
 **A full-stack starter kit: React 19 frontend + Laravel for Rust API + MySQL, in Docker.**
