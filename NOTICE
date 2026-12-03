@@ -1,0 +1,7 @@
+Sphnix Ferris
+Copyright (c) 2026 jeremias24
+
+Third-party notice: the backend in src/backend started from the Laravel for Rust
+application skeleton (`laravel new --rust`), which is released under the MIT
+License, Copyright (c) Taylor Otwell. Its copyright and permission notice are kept as required by that license;
+the full MIT text is in LICENSE.
