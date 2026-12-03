@@ -1,0 +1,65 @@
+/*
+ * Row action menu - used by src/components/action-menu/ActionMenu.tsx
+ * (Base UI Menu; the popup renders in a portal on <body>).
+ *
+ * Looks like .dropdown-menu (dropdown.css) so both menus match. Highlight
+ * comes from Base UI's [data-highlighted], set for the mouse AND the arrow
+ * keys, so keyboard users see where they are.
+ *
+ * Same enter/exit animation as popover.css.
+ */
+@layer components {
+  .action-menu-trigger {
+    @apply text-muted-foreground hover:bg-accent hover:text-foreground inline-flex size-8 items-center justify-center rounded-md transition;
+    @apply focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none;
+  }
+  .action-menu-trigger[data-popup-open] {
+    @apply bg-accent text-foreground;
+  }
+
+  .action-menu-positioner {
+    @apply z-50;
+  }
+  .action-menu {
+    @apply bg-card text-card-foreground min-w-40 rounded-md border p-1 shadow-lg outline-none;
+    transform-origin: var(--transform-origin);
+    transition:
+      opacity 120ms ease-out,
+      transform 120ms ease-out;
+  }
+  .action-menu[data-starting-style],
+  .action-menu[data-ending-style] {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  .action-menu-item {
+    @apply flex w-full cursor-default items-center gap-2 rounded-sm px-3 py-2 text-left text-sm outline-none select-none;
+  }
+  .action-menu-item > svg {
+    @apply text-muted-foreground size-4 shrink-0;
+  }
+  /* A red action keeps a red icon, not the muted grey. */
+  .action-menu-item-danger > svg {
+    @apply text-current;
+  }
+  .action-menu-item[data-highlighted] {
+    @apply bg-accent text-accent-foreground;
+  }
+  .action-menu-item-danger {
+    @apply text-destructive;
+  }
+  .action-menu-item-danger[data-highlighted] {
+    @apply bg-destructive/10 text-destructive;
+  }
+  .action-menu-separator {
+    @apply bg-border -mx-1 my-1 h-px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .action-menu[data-starting-style],
+    .action-menu[data-ending-style] {
+      transform: none;
+    }
+  }
+}

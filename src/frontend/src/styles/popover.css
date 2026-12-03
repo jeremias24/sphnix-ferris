@@ -1,0 +1,41 @@
+/*
+ * Popover - used by src/components/popover/Popover.tsx (Base UI Popover,
+ * rendered in a portal on <body>).
+ *
+ * Same card look as .dropdown-menu, and the same enter/exit animation idea
+ * as tooltip.css: grows out of the trigger via --transform-origin.
+ *
+ * max-width uses --available-width, which Base UI sets to the space left
+ * between the trigger and the screen edge, so it never runs off a phone.
+ */
+@layer components {
+  .popover-positioner {
+    @apply z-50;
+  }
+
+  .popover {
+    @apply bg-card text-card-foreground grid gap-3 rounded-md border p-4 shadow-lg outline-none;
+    width: 18rem;
+    max-width: var(--available-width);
+    transform-origin: var(--transform-origin);
+    transition:
+      opacity 150ms ease-out,
+      transform 150ms ease-out;
+  }
+  .popover[data-starting-style],
+  .popover[data-ending-style] {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  .popover-title {
+    @apply text-sm font-semibold;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .popover[data-starting-style],
+    .popover[data-ending-style] {
+      transform: none;
+    }
+  }
+}

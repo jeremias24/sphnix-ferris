@@ -1,0 +1,80 @@
+/*
+ * Sidebar navigation - used by src/components/layout/AppLayout.tsx.
+ *
+ * Same conventions as button.css: @layer components, @apply for tokens.
+ *
+ * The current page is styled from aria-current="page", which NavLink sets on
+ * the active link (and, with `end`, only on an exact match - so Dashboard is
+ * not "active" on every page). One attribute tells both screen readers and
+ * the stylesheet where you are, so no isActive className callback is needed.
+ */
+
+@layer components {
+  .nav-link {
+    @apply text-muted-foreground block rounded-md px-3 py-2 text-sm font-medium transition;
+    @apply hover:bg-accent/50 hover:text-foreground;
+  }
+
+  /* Comes after the hover rule on purpose: the current page keeps its look
+     while hovered instead of fading to the hover colour. */
+  .nav-link[aria-current='page'] {
+    @apply bg-accent text-accent-foreground;
+  }
+
+  /* Icon beside the label: decorative (aria-hidden), the label names it.
+     Stock green marks where you are - colour is extra, the bold weight and
+     background already say it. */
+  .nav-link {
+    @apply flex items-center gap-3;
+  }
+  .nav-link > svg {
+    @apply size-5 shrink-0;
+  }
+  .nav-link[aria-current='page'] > svg {
+    @apply text-success;
+  }
+
+  /* "← Items" above a record's title. */
+  .back-link {
+    @apply text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 text-sm transition;
+    @apply focus-visible:ring-ring rounded-sm focus-visible:ring-2 focus-visible:outline-none;
+  }
+  .back-link > svg {
+    @apply size-4;
+  }
+
+  /* ── App name in the sidebar / drawer ──────────────────────────────────── */
+  .brand {
+    @apply flex items-center gap-2.5 font-semibold;
+  }
+  .brand-mark {
+    @apply bg-primary text-primary-foreground flex size-7 items-center justify-center rounded-md text-sm font-bold;
+  }
+
+  /* ── Phone menu: the sidebar's links in a drawer from the left ─────────── */
+  /* Same Base UI open/close attributes as form-shell.css's drawer. */
+  .mobile-nav {
+    @apply bg-card text-card-foreground fixed inset-y-0 left-0 z-50 flex flex-col border-r shadow-xl outline-none;
+    width: min(100% - 3rem, 18rem);
+    transition: transform 250ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  .mobile-nav[data-starting-style],
+  .mobile-nav[data-ending-style] {
+    transform: translateX(-100%);
+  }
+  /* Touch: links at least 44px tall. */
+  .mobile-nav .nav-link {
+    @apply min-h-11 text-base;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-nav {
+      transition: opacity 120ms linear;
+    }
+    .mobile-nav[data-starting-style],
+    .mobile-nav[data-ending-style] {
+      opacity: 0;
+      transform: none;
+    }
+  }
+}

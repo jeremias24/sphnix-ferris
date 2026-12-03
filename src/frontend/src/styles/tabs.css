@@ -1,0 +1,40 @@
+/*
+ * Tabs - used by src/components/tabs/Tabs.tsx (Base UI Tabs).
+ *
+ * The selected tab is styled from aria-selected, which Base UI already sets
+ * for screen readers - same idea as aria-current on .nav-link, so the
+ * component needs no "active" class.
+ *
+ * The list scrolls sideways on a phone rather than wrapping, so tabs stay
+ * on one line under each other's underline.
+ */
+@layer components {
+  .tabs {
+    @apply grid gap-4;
+  }
+
+  .tabs-list {
+    @apply flex gap-1 overflow-x-auto border-b;
+  }
+
+  .tabs-tab {
+    @apply text-muted-foreground hover:text-foreground -mb-px border-b-2 border-transparent px-3 py-2 text-sm font-medium whitespace-nowrap transition;
+    @apply focus-visible:ring-ring rounded-t-md focus-visible:ring-2 focus-visible:outline-none;
+    @apply disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  /* After the hover rule, so the selected tab keeps its look while hovered. */
+  .tabs-tab[aria-selected='true'] {
+    @apply border-primary text-foreground;
+  }
+
+  /* Error count beside a tab label (e.g. ItemForm after a 422), so a field
+     error on a tab you are not looking at is still visible. */
+  .tabs-error {
+    @apply bg-destructive text-destructive-foreground ml-1.5 inline-flex min-w-4 items-center justify-center rounded-full px-1 text-[0.625rem] leading-4 font-semibold;
+  }
+
+  .tabs-panel {
+    @apply outline-none;
+  }
+}

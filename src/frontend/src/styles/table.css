@@ -1,0 +1,180 @@
+/*
+ * Data table - used by src/components/data-table/DataTable.tsx.
+ *
+ * Same conventions as the other files here: @layer components so a utility
+ * on a cell (e.g. a custom cell renderer's className) still wins, @apply for
+ * theme tokens and spacing.
+ *
+ * Header cells and the sort icon are styled through the table's own
+ * structure and aria-sort, not extra classes: aria-sort is already there for
+ * screen readers, so "unsorted" needs no conditional class in the component.
+ *
+ * The search box reuses .field-input (form.css) and the pager reuses
+ * .btn .btn-outline .btn-sm (button.css), so inputs and buttons look the
+ * same everywhere in the app.
+ */
+
+@layer components {
+  .data-table {
+    @apply space-y-3;
+  }
+
+  /* Width cap only - the input look comes from .field-input. */
+  .data-table-search {
+    @apply mr-auto max-w-xs;
+  }
+
+  /* overflow-x on the WRAPPER, not the <table>: a wide table inside a flex
+     layout otherwise stretches the whole page instead of scrolling in its
+     own box. */
+  /* `relative` makes this the containing block for absolutely positioned
+     cells' content (e.g. an sr-only header label). Without it they escape
+     the scroll box and widen the whole page on a phone. */
+  .data-table-scroll {
+    @apply bg-card relative overflow-x-auto rounded-lg border;
+  }
+
+  .data-table-scroll > table {
+    @apply w-full text-sm;
+  }
+
+  /* ── Header ────────────────────────────────────────────────────────────── */
+
+  .data-table-scroll thead {
+    @apply bg-muted/50;
+  }
+
+  .data-table-scroll thead tr {
+    @apply border-b;
+  }
+
+  .data-table-scroll th {
+    @apply text-muted-foreground px-4 py-3 text-left font-medium;
+  }
+
+  .data-table-sort {
+    @apply hover:text-foreground flex items-center gap-1.5 transition;
+  }
+
+  .data-table-sort-icon > svg {
+    @apply size-3.5;
+  }
+
+  /* Dim the ↕ on columns that are sortable but not sorted. */
+  .data-table-scroll th:not([aria-sort]) .data-table-sort-icon {
+    @apply opacity-30;
+  }
+
+  /* ── Body ──────────────────────────────────────────────────────────────── */
+
+  .data-table-row {
+    @apply hover:bg-muted/40 border-b last:border-0;
+  }
+
+  .data-table-row > td {
+    @apply px-4 py-3;
+  }
+
+  /* "Loading..." / "No records found." - one cell spanning every column. */
+  .data-table-message {
+    @apply text-muted-foreground px-4 py-10 text-center;
+  }
+  /* An <EmptyState> as the message: it brings its own spacing, and its
+     dashed border would draw a box inside the table's box - drop both. */
+  .data-table-message:has(> .empty-state) {
+    @apply p-0;
+  }
+  .data-table-message > .empty-state {
+    @apply text-foreground border-0;
+  }
+
+  /* ── Pagination ────────────────────────────────────────────────────────── */
+
+  .data-table-pagination {
+    @apply flex items-center justify-between;
+  }
+
+  .data-table-pagination-info {
+    @apply text-muted-foreground text-sm;
+  }
+
+  .data-table-pagination-buttons {
+    @apply flex gap-2;
+  }
+
+  /* ── Filters above a table, and per-row actions ────────────────────────── */
+  /* Wraps onto more lines on a phone instead of scrolling sideways. */
+  .data-table-toolbar {
+    @apply flex flex-wrap items-end gap-3;
+  }
+  .data-table-toolbar > * {
+    @apply min-w-40 flex-1 sm:max-w-xs;
+  }
+  /* Pushed to the far right, at its own size (not stretched like a field). */
+  .data-table-toolbar > .data-table-toolbar-end {
+    @apply ml-auto min-w-0 flex-none self-end sm:max-w-none;
+  }
+  .data-table-actions {
+    @apply flex justify-end gap-1;
+  }
+  /* Secondary line under a cell's main value (e.g. category under name). */
+  .data-table-subtext {
+    @apply text-muted-foreground text-xs;
+  }
+  /* A cell value that opens the record (e.g. SKU -> item view). */
+  .data-table-link {
+    @apply font-medium whitespace-nowrap underline-offset-4 hover:underline;
+    @apply focus-visible:ring-ring rounded-sm focus-visible:ring-2 focus-visible:outline-none;
+  }
+  /* The ☰ row-menu column (ActionMenu): shrink to the button, so it does
+     not take a full column's width. w-px on a cell = "as narrow as the
+     content allows". */
+  .data-table-row > td:has(> .action-menu-trigger) {
+    @apply w-px pr-0 pl-2;
+  }
+  .data-table-num {
+    @apply text-right font-mono tabular-nums;
+  }
+
+  /* ── Stock column (ItemsPage StockCell) ────────────────────────────────── */
+  .stock-cell {
+    @apply flex min-w-40 flex-col gap-1.5;
+  }
+  .stock-cell-head {
+    @apply flex items-center justify-between gap-2;
+  }
+  .stock-cell-uom {
+    @apply text-muted-foreground font-sans text-xs;
+  }
+
+  /* ── Density ───────────────────────────────────────────────────────────── */
+  /* Compact: more rows per screen for scanning a long list. Rows stay at
+     least 36px - still a comfortable click target with a mouse. */
+  .data-table-controls {
+    @apply flex items-center justify-end gap-2;
+  }
+  .data-table[data-density='compact'] .data-table-row > td {
+    @apply py-1.5;
+  }
+  .data-table[data-density='compact'] .data-table-scroll th {
+    @apply py-2;
+  }
+  /* Segmented control: two buttons, the pressed one filled. */
+  .segmented {
+    @apply bg-muted inline-flex rounded-md p-0.5;
+  }
+  .segmented > button {
+    @apply text-muted-foreground inline-flex size-8 items-center justify-center rounded-sm transition;
+    @apply hover:text-foreground focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none;
+  }
+  .segmented > button[aria-pressed='true'] {
+    @apply bg-card text-foreground shadow-sm;
+  }
+  .segmented > button > svg {
+    @apply size-4;
+  }
+  /* Server returned more rows than one request loads. */
+  .data-table-note {
+    @apply text-muted-foreground text-sm;
+  }
+}

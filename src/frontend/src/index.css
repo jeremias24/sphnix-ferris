@@ -1,0 +1,203 @@
+@import 'tailwindcss';
+
+/* Component styles. Imported here so Tailwind processes their @apply. */
+@import './styles/action-menu.css';
+@import './styles/alert.css';
+@import './styles/badge.css';
+@import './styles/button.css';
+@import './styles/card.css';
+@import './styles/combobox.css';
+@import './styles/command-palette.css';
+@import './styles/confirm-dialog.css';
+@import './styles/dashboard.css';
+@import './styles/detail-list.css';
+@import './styles/dropdown.css';
+@import './styles/empty-state.css';
+@import './styles/form.css';
+@import './styles/form-shell.css';
+@import './styles/nav.css';
+@import './styles/popover.css';
+@import './styles/skeleton.css';
+@import './styles/stat.css';
+@import './styles/stock-bar.css';
+@import './styles/table.css';
+@import './styles/tabs.css';
+@import './styles/text.css';
+@import './styles/toast.css';
+@import './styles/tooltip.css';
+
+/*
+ * Theme tokens.
+ *
+ * Deliberately named to match what `shadcn init` generates, so when you run it
+ * the two line up instead of fighting. Until then, every component in this
+ * template already uses these names - so `bg-background`, `text-muted-foreground`
+ * and friends work out of the box.
+ *
+ * ---------------------------------------------------------------------------
+ * Why tokens instead of bg-slate-900 everywhere
+ * ---------------------------------------------------------------------------
+ * With raw palette classes, dark mode means a `dark:` twin on every element,
+ * and changing the brand colour means editing every file. With tokens, the
+ * VARIABLES change and nothing else does. That is the whole reason this file
+ * exists.
+ *
+ * Tailwind v4 has no tailwind.config.js. `@theme inline` is what turns a CSS
+ * variable into a utility class: --color-background becomes bg-background,
+ * text-background, border-background.
+ *
+ * Colours are in oklch, which is what Tailwind v4 and shadcn both use.
+ * Unlike hsl, equal lightness steps look equally light to the eye, so a
+ * palette built from it stays balanced.
+ */
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 0.625rem;
+
+  /* Brand: industrial slate + stock green (ui-ux-pro-max design system for
+     a WMS console). Every text pair below is checked to >= 4.5:1 (WCAG AA),
+     including status text on its own 10% tint, which is how .badge and
+     .alert use them. */
+  --background: oklch(0.984 0.003 247.858); /* slate-50 */
+  --foreground: oklch(0.208 0.042 265.755); /* slate-900 */
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.208 0.042 265.755);
+
+  --primary: oklch(0.372 0.044 257.287); /* slate-700 */
+  --primary-foreground: oklch(0.984 0.003 247.858);
+
+  --secondary: oklch(0.968 0.007 247.896); /* slate-100 */
+  --secondary-foreground: oklch(0.208 0.042 265.755);
+
+  --muted: oklch(0.968 0.007 247.896);
+  --muted-foreground: oklch(0.446 0.043 257.281); /* slate-600 */
+
+  --accent: oklch(0.968 0.007 247.896);
+  --accent-foreground: oklch(0.208 0.042 265.755);
+
+  /* red-700, not red-600: red-600 text on its own 10% tint is 4.39:1. */
+  --destructive: oklch(0.505 0.213 27.518);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+
+  /* Status colours - the -700 shades, the lightest that pass as text. */
+  --success: oklch(0.508 0.118 165.612); /* emerald-700, "stock green" */
+  --success-foreground: oklch(0.984 0.003 247.858);
+  --warning: oklch(0.555 0.163 48.998); /* amber-700 */
+  --warning-foreground: oklch(0.984 0.003 247.858);
+  --info: oklch(0.5 0.134 242.749); /* sky-700 */
+  --info-foreground: oklch(0.984 0.003 247.858);
+
+  --border: oklch(0.929 0.013 255.508); /* slate-200 */
+  --input: oklch(0.869 0.022 252.894); /* slate-300: inputs need 3:1-ish edges */
+  --ring: oklch(0.372 0.044 257.287);
+}
+
+/* Dark: lighter tonal variants (the -400s), not inverted colours. */
+.dark {
+  color-scheme: dark;
+
+  --background: oklch(0.129 0.042 264.695); /* slate-950 */
+  --foreground: oklch(0.984 0.003 247.858);
+
+  --card: oklch(0.208 0.042 265.755); /* slate-900 */
+  --card-foreground: oklch(0.984 0.003 247.858);
+
+  --primary: oklch(0.929 0.013 255.508); /* slate-200 */
+  --primary-foreground: oklch(0.208 0.042 265.755);
+
+  --secondary: oklch(0.279 0.041 260.031); /* slate-800 */
+  --secondary-foreground: oklch(0.984 0.003 247.858);
+
+  --muted: oklch(0.279 0.041 260.031);
+  --muted-foreground: oklch(0.704 0.04 256.788); /* slate-400 */
+
+  --accent: oklch(0.279 0.041 260.031);
+  --accent-foreground: oklch(0.984 0.003 247.858);
+
+  /* Light enough to pass on its tint; so the solid button takes dark text. */
+  --destructive: oklch(0.78 0.15 22);
+  --destructive-foreground: oklch(0.129 0.042 264.695);
+
+  --success: oklch(0.765 0.177 163.223); /* emerald-400 */
+  --success-foreground: oklch(0.129 0.042 264.695);
+  --warning: oklch(0.828 0.189 84.429); /* amber-400 */
+  --warning-foreground: oklch(0.129 0.042 264.695);
+  --info: oklch(0.746 0.16 232.661); /* sky-400 */
+  --info-foreground: oklch(0.129 0.042 264.695);
+
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 18%);
+  --ring: oklch(0.704 0.04 256.788);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* "Dashboard Data" pairing: Fira Sans for UI text, Fira Code for SKUs,
+     codes and quantities (loaded in index.html). */
+  --font-sans: 'Fira Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    color-scheme: light;
+  }
+
+  /* Tailwind v4 dropped the pointer cursor from buttons. A pointer says
+     "this does something" - put it back for every enabled button. */
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  /* Without these the page jumps to the new theme while each element
+     fades on its own transition timing - one cross-fade reads as one
+     change. Skipped for reduced motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    html.theme-transition,
+    html.theme-transition * {
+      transition:
+        background-color 200ms ease-out,
+        border-color 200ms ease-out,
+        color 200ms ease-out !important;
+    }
+  }
+}

@@ -1,0 +1,36 @@
+/*
+ * Tooltip - used by src/components/tooltip/Tooltip.tsx (Base UI Tooltip,
+ * rendered in a portal on <body>).
+ *
+ * Base UI positions the .tooltip-positioner and sets --transform-origin on
+ * the popup, so the scale animation grows out of the trigger's side.
+ * [data-starting-style] / [data-ending-style] work as in form-shell.css.
+ *
+ * Inverted colours (foreground on background) so it reads as a label laid
+ * over the page, not as another card.
+ */
+@layer components {
+  .tooltip-positioner {
+    @apply z-50;
+  }
+
+  .tooltip {
+    @apply bg-foreground text-background max-w-64 rounded-md px-2.5 py-1.5 text-xs shadow-md;
+    transform-origin: var(--transform-origin);
+    transition:
+      opacity 120ms ease-out,
+      transform 120ms ease-out;
+  }
+  .tooltip[data-starting-style],
+  .tooltip[data-ending-style] {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tooltip[data-starting-style],
+    .tooltip[data-ending-style] {
+      transform: none;
+    }
+  }
+}

@@ -1,0 +1,23 @@
+/*
+ * Text roles used across pages - SKUs, codes and quantities.
+ *
+ *   <span className="sku">SKU-0001</span>
+ *   <span className="qty">1,240</span>
+ *
+ * .sku is Fira Code (index.css --font-mono): codes are read character by
+ * character off a label or a scanner, and a monospace face keeps 0/O and
+ * 1/l apart. Ligatures off, so "--" or "->" in a code stays two characters.
+ *
+ * .qty uses tabular figures: digits of equal width, so a column of
+ * quantities lines up and a changing number does not shift its neighbours.
+ */
+@layer components {
+  .sku {
+    @apply font-mono text-[0.9em] tracking-tight;
+    font-variant-ligatures: none;
+  }
+  .qty {
+    @apply font-mono tabular-nums;
+    font-variant-ligatures: none;
+  }
+}

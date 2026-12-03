@@ -1,0 +1,85 @@
+/*
+ * Button styles. Plain classes rather than a <Button> component, because the
+ * same look is needed on <button>, <a> and react-router's <Link>/<NavLink> -
+ * a class works on all of them with no `as` prop or polymorphic typing.
+ *
+ *   <button className="btn btn-primary">Save</button>
+ *   <Link className="btn btn-outline btn-sm" to="/x">Open</Link>
+ *   <NavLink className="btn btn-ghost btn-sm" to="/x">Settings</NavLink>
+ *
+ * Same conventions as card.css: @layer components so a utility passed as
+ * className still wins (`btn btn-primary w-auto`), @apply for theme tokens.
+ * Variants are written with @apply too (hover:, focus-visible:, disabled:),
+ * so they behave exactly like the inline utilities they replace - including
+ * Tailwind's hover only applying on devices that can actually hover.
+ */
+
+@layer components {
+  /* ── Base: shape, type, focus ring, disabled ───────────────────────────── */
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2.5 text-sm font-medium transition;
+
+    /* Keyboard focus only - a mouse click does not leave a ring behind. */
+    @apply focus-visible:ring-ring focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none;
+
+    /* Also matches a button inside a disabled <fieldset>, which is how the
+       forms block a double submit. */
+    @apply disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  /* ── Size ──────────────────────────────────────────────────────────────── */
+
+  /* Header and card actions. */
+  .btn-sm {
+    @apply px-3 py-1.5;
+  }
+
+  /* Square, for an icon-only button (which then needs an aria-label).
+     44px on touch screens - the minimum comfortable tap target. */
+  .btn-icon {
+    @apply size-9 p-0 pointer-coarse:size-11;
+  }
+
+  /* An icon inside a text button: decorative, sized to the text. */
+  .btn > svg {
+    @apply size-4 shrink-0;
+  }
+  .btn-icon > svg {
+    @apply size-5;
+  }
+
+  /* ── Variants ──────────────────────────────────────────────────────────── */
+
+  /* The one main action on a screen: submit. */
+  .btn-primary {
+    @apply bg-primary text-primary-foreground hover:bg-primary/90;
+  }
+
+  /* Secondary actions: Sign out, card links. */
+  .btn-outline {
+    @apply hover:bg-accent border;
+  }
+
+  /* Quiet actions, e.g. header links. */
+  .btn-ghost {
+    @apply hover:bg-accent;
+  }
+
+  /* NavLink sets aria-current="page" on the link for the current route, so
+     the active state needs no className callback in the component. */
+  .btn-ghost[aria-current='page'] {
+    @apply bg-accent text-accent-foreground;
+  }
+
+  /* Destructive row actions (Delete). Quiet until hovered, so a table of
+     them does not shout. */
+  .btn-danger {
+    @apply text-destructive hover:bg-destructive/10;
+  }
+
+  /* Solid red: the confirm button of a destructive dialog ("Delete"). */
+  .btn-destructive {
+    @apply bg-destructive text-destructive-foreground hover:bg-destructive/90;
+  }
+}

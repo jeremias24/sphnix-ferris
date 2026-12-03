@@ -1,0 +1,30 @@
+/*
+ * Label/value pairs - used by src/components/detail-list/DetailList.tsx.
+ *
+ * The <dl> is a size container, so the two-column switch follows its own
+ * width, like .form in form.css: stacked in a narrow card or drawer, label
+ * beside value when there is room.
+ */
+@layer components {
+  .detail-list {
+    @apply grid text-sm;
+    container-type: inline-size;
+  }
+
+  .detail-list-row {
+    @apply grid gap-0.5 border-b py-2.5 last:border-0;
+  }
+  .detail-list-row > dt {
+    @apply text-muted-foreground;
+  }
+  .detail-list-row > dd {
+    @apply break-words;
+  }
+
+  @container (width >= 28rem) {
+    .detail-list-row {
+      grid-template-columns: 12rem 1fr;
+      gap: 1rem;
+    }
+  }
+}

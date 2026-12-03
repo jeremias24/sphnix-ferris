@@ -1,0 +1,125 @@
+/*
+ * Command palette - used by src/components/command-palette/CommandPalette.tsx
+ * (Base UI Dialog, rendered in a portal on <body>).
+ *
+ *   .palette-trigger     the header's search box; a button that looks like
+ *                        an input, with the shortcut shown in it
+ *   .palette             the dialog: search input, grouped results, key hints
+ *
+ * The highlighted option is styled from aria-selected - the same attribute
+ * that tells a screen reader which option is current.
+ *
+ * Opens near the top, not centred: the results grow downwards, and the input
+ * must not jump while they do.
+ */
+@layer components {
+  /* ── Trigger ───────────────────────────────────────────────────────────── */
+  .palette-trigger {
+    @apply bg-background text-muted-foreground hover:text-foreground flex h-9 items-center gap-2 rounded-md border px-3 text-sm transition;
+    @apply focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none;
+    @apply w-9 justify-center px-0 sm:w-64 sm:justify-start sm:px-3;
+    @apply pointer-coarse:size-11 sm:pointer-coarse:w-64;
+  }
+  .palette-trigger > svg {
+    @apply size-4 shrink-0;
+  }
+  /* Icon only on a phone - the button keeps its accessible name. */
+  .palette-trigger-text {
+    @apply sr-only sm:not-sr-only sm:flex-1 sm:text-left;
+  }
+  .palette-trigger-kbd {
+    @apply bg-muted hidden rounded border px-1.5 py-0.5 font-mono text-[0.7rem] sm:inline;
+  }
+
+  /* ── Dialog ────────────────────────────────────────────────────────────── */
+  .palette-backdrop {
+    @apply fixed inset-0 z-50 bg-black/40;
+    transition: opacity 150ms ease-out;
+  }
+  .palette-backdrop[data-starting-style],
+  .palette-backdrop[data-ending-style] {
+    opacity: 0;
+  }
+
+  .palette {
+    @apply bg-card text-card-foreground fixed z-50 flex flex-col overflow-hidden rounded-lg border shadow-2xl outline-none;
+    top: max(1rem, 12dvh);
+    left: 0;
+    right: 0;
+    margin-inline: auto;
+    width: min(100% - 2rem, 38rem);
+    max-height: min(32rem, 100dvh - 2rem);
+    transition:
+      opacity 150ms ease-out,
+      transform 150ms ease-out;
+  }
+  .palette[data-starting-style],
+  .palette[data-ending-style] {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+
+  .palette-search {
+    @apply flex shrink-0 items-center gap-3 border-b px-4;
+  }
+  .palette-search-icon {
+    @apply text-muted-foreground size-5 shrink-0;
+  }
+  /* 16px text: smaller makes iOS Safari zoom the page on focus. */
+  .palette-input {
+    @apply placeholder:text-muted-foreground h-14 min-w-0 flex-1 bg-transparent text-base outline-none;
+  }
+  .palette-searching {
+    @apply text-muted-foreground shrink-0 text-xs;
+  }
+
+  .palette-list {
+    @apply flex-1 overflow-y-auto p-2;
+    overscroll-behavior: contain;
+  }
+  .palette-empty {
+    @apply text-muted-foreground px-3 py-4 text-sm;
+  }
+  .palette-group + .palette-group {
+    @apply mt-2;
+  }
+  .palette-group-label {
+    @apply text-muted-foreground px-3 pt-2 pb-1 text-xs font-medium;
+  }
+
+  .palette-option {
+    @apply flex min-h-11 cursor-pointer items-center gap-3 rounded-md px-3 py-2 text-sm select-none;
+  }
+  .palette-option[aria-selected='true'] {
+    @apply bg-accent text-accent-foreground;
+  }
+  .palette-option-icon {
+    @apply text-muted-foreground size-4 shrink-0;
+  }
+  .palette-option-text {
+    @apply flex min-w-0 flex-1 flex-col;
+  }
+  .palette-option-detail {
+    @apply text-muted-foreground truncate text-xs;
+  }
+  .palette-option-enter {
+    @apply text-muted-foreground size-4 shrink-0;
+  }
+
+  .palette-footer {
+    @apply text-muted-foreground hidden shrink-0 gap-4 border-t px-4 py-2 text-xs sm:flex;
+  }
+  .palette-footer kbd {
+    @apply bg-muted rounded border px-1 font-mono text-[0.7rem];
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .palette {
+      transition: opacity 100ms linear;
+    }
+    .palette[data-starting-style],
+    .palette[data-ending-style] {
+      transform: none;
+    }
+  }
+}

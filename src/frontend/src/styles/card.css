@@ -1,0 +1,124 @@
+/*
+ * Card styles - used by src/components/card/Card.tsx.
+ *
+ * Kept here, not as utility strings in the component, so the TSX stays
+ * readable and the layout rules (container queries, the auto-fill grid) can
+ * be read as plain CSS.
+ *
+ * ---------------------------------------------------------------------------
+ * Why @layer components
+ * ---------------------------------------------------------------------------
+ * Tailwind orders its layers theme < base < components < utilities. Putting
+ * these classes in `components` means any utility passed as className wins
+ * by cascade order, with no specificity fight:
+ *
+ *   <Card className="p-0">          p-0 beats .card's padding
+ *   <CardGrid className="gap-8">    gap-8 beats .card-grid's gap
+ *
+ * @apply is used where a Tailwind utility already says it (tokens, spacing,
+ * radius, shadow), so these stay on the same scale as the rest of the app.
+ * Plain CSS is used where a utility would only be an arbitrary-value
+ * escape hatch.
+ *
+ * ---------------------------------------------------------------------------
+ * Responsive, with zero JavaScript
+ * ---------------------------------------------------------------------------
+ * CONTAINER QUERIES: each .card is a size container named `card`, and its
+ * parts respond to the CARD's width, not the viewport's. A card in a narrow
+ * grid column stacks its header even on a wide monitor. A container query
+ * cannot style the container itself - only what is inside - which is why the
+ * responsive padding sits on the parts and not on .card.
+ *
+ * AUTO-FILL GRID: .card-grid lets the browser pick the column count from the
+ * available width and a minimum card width. No breakpoint list to maintain.
+ *
+ * Breakpoints match Tailwind's container sizes: @sm = 24rem, @md = 28rem.
+ */
+
+@layer components {
+  /* ── Card ──────────────────────────────────────────────────────────────── */
+
+  .card {
+    @apply bg-card text-card-foreground flex flex-col gap-4 rounded-lg border py-4 shadow-sm;
+    container: card / inline-size;
+  }
+
+  .card-header,
+  .card-content,
+  .card-footer {
+    @apply px-4;
+  }
+
+  .card-header {
+    @apply grid auto-rows-min items-start gap-1.5;
+  }
+
+  .card-title {
+    @apply leading-tight font-semibold;
+  }
+
+  .card-description {
+    @apply text-muted-foreground text-sm;
+  }
+
+  /* Narrow card: actions under the text. Wide card: see @container below. */
+  .card-action {
+    @apply mt-2 flex flex-wrap gap-2;
+  }
+
+  /* Stacked full-width on a narrow card - easier to tap on a phone. */
+  .card-footer {
+    @apply flex flex-col gap-2;
+  }
+
+  @container card (width >= 24rem) {
+    .card-header,
+    .card-content,
+    .card-footer {
+      @apply px-6;
+    }
+
+    .card-footer {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  @container card (width >= 28rem) {
+    /* Second column only when there is an action to put in it. */
+    .card-header:has(> .card-action) {
+      grid-template-columns: 1fr auto;
+    }
+
+    /* Top right, spanning the title and description rows. */
+    .card-action {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      justify-self: end;
+      margin-top: 0;
+    }
+  }
+
+  /* ── CardGrid ──────────────────────────────────────────────────────────── */
+
+  .card-grid {
+    @apply grid gap-4;
+
+    /*
+     * As many columns as fit, each at least --card-min wide (default 16rem:
+     * two columns from ~550px, three from ~830px). CardGrid's minCardWidth
+     * prop sets --card-min.
+     *
+     * min(100%, ...) stops a card overflowing a container narrower than the
+     * minimum - on a 320px phone it simply becomes full width.
+     *
+     * auto-fill keeps cards the same width whatever their count, leaving
+     * empty tracks on a wide screen. Change to auto-fit to stretch the cards
+     * across the full row instead.
+     */
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(min(100%, var(--card-min, 16rem)), 1fr)
+    );
+  }
+}

@@ -1,0 +1,79 @@
+/*
+ * Toasts - used by src/components/toast/Toaster.tsx (Base UI Toast).
+ *
+ *   .toast-viewport               fixed stack, bottom-right (full width on a phone)
+ *   .toast[data-type='success']   green icon
+ *   .toast[data-type='error']     red icon and border
+ *
+ * Animation: same idea as form-shell.css - Base UI sets [data-starting-style]
+ * on the first frame and [data-ending-style] while closing. A swipe adds its
+ * live distance as --toast-swipe-movement-x/y, folded into the transform so
+ * the toast follows the finger.
+ *
+ * Same conventions as the other files here: @layer components, @apply for
+ * tokens.
+ */
+@layer components {
+  .toast-viewport {
+    @apply fixed right-4 bottom-4 left-4 z-[60] flex flex-col-reverse gap-2 outline-none sm:left-auto sm:w-96;
+  }
+
+  .toast {
+    @apply bg-card text-card-foreground flex items-start gap-3 rounded-lg border p-4 shadow-lg;
+    transform: translate(
+      var(--toast-swipe-movement-x, 0px),
+      var(--toast-swipe-movement-y, 0px)
+    );
+    transition:
+      opacity 200ms ease-out,
+      transform 200ms ease-out;
+  }
+  .toast[data-starting-style],
+  .toast[data-ending-style] {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  /* Follow the finger while swiping - no easing lag. */
+  .toast[data-swiping] {
+    transition: none;
+  }
+  .toast[data-ending-style][data-swipe-direction='down'] {
+    transform: translateY(100%);
+  }
+
+  .toast-icon {
+    @apply bg-success/10 text-success flex size-6 shrink-0 items-center justify-center rounded-full text-sm font-semibold;
+  }
+  .toast-icon > svg {
+    @apply size-3.5;
+  }
+  .toast[data-type='error'] {
+    @apply border-destructive/40;
+  }
+  .toast[data-type='error'] .toast-icon {
+    @apply bg-destructive/10 text-destructive;
+  }
+
+  .toast-body {
+    @apply min-w-0 flex-1;
+  }
+  .toast-title {
+    @apply text-sm font-semibold;
+  }
+  .toast-description {
+    @apply text-muted-foreground mt-0.5 text-sm break-words;
+  }
+  .toast-close {
+    @apply text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:ring-ring -m-1 rounded-md p-1 text-xs transition focus-visible:ring-2 focus-visible:outline-none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .toast {
+      transition: opacity 120ms linear;
+    }
+    .toast[data-starting-style],
+    .toast[data-ending-style] {
+      transform: none;
+    }
+  }
+}

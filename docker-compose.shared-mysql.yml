@@ -1,0 +1,24 @@
+# Optional: use a MySQL server you already run in Docker instead of the bundled one.
+#
+# Turn it on in the root .env:
+#   COMPOSE_FILE=docker-compose.yml:docker-compose.shared-mysql.yml
+#   DB_HOST=mysql                 # that server's container name
+#   SHARED_MYSQL_NETWORK=mysql-network
+#
+# The database and its user must already exist on that server.
+services:
+  mysql:
+    profiles: ["disabled"]
+
+  api:
+    depends_on: !reset
+      redis:
+        condition: service_started
+    networks:
+      - sphnix-ferris-network
+      - shared-mysql
+
+networks:
+  shared-mysql:
+    name: ${SHARED_MYSQL_NETWORK:-mysql-network}
+    external: true

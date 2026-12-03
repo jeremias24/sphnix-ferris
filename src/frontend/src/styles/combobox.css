@@ -1,0 +1,75 @@
+/*
+ * Searchable dropdown - used by src/components/form/ComboboxField.tsx
+ * (Base UI Combobox; the popup renders in a portal on <body>).
+ *
+ *   .combobox            input + ✕ / ▾ buttons laid over its right edge
+ *   .combobox-popup      the option list, as wide as the input
+ *
+ * The input is a .field-input (form.css), so it matches every other field,
+ * including the red border from aria-invalid. Base UI sets --anchor-width
+ * (the input's width) and --available-height (room below it) on the popup.
+ *
+ * The highlighted option - mouse or arrow keys - comes from Base UI's
+ * [data-highlighted]; the picked one shows a ✓ via ItemIndicator.
+ */
+@layer components {
+  .combobox {
+    @apply relative;
+  }
+  /* Room on the right for the two buttons, so text never runs under them. */
+  .combobox-input {
+    @apply pr-16;
+  }
+  .combobox-buttons {
+    @apply absolute inset-y-0 right-1 flex items-center;
+  }
+  .combobox-button {
+    @apply text-muted-foreground hover:text-foreground rounded-sm px-1.5 py-1 text-xs transition;
+    @apply focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none;
+  }
+
+  .combobox-positioner {
+    @apply z-50;
+  }
+  .combobox-popup {
+    @apply bg-card text-card-foreground rounded-md border shadow-lg;
+    width: var(--anchor-width);
+    max-width: var(--available-width);
+    transform-origin: var(--transform-origin);
+    transition:
+      opacity 100ms ease-out,
+      transform 100ms ease-out;
+  }
+  .combobox-popup[data-starting-style],
+  .combobox-popup[data-ending-style] {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+
+  .combobox-list {
+    @apply overflow-y-auto p-1 outline-none;
+    max-height: min(18rem, var(--available-height));
+    overscroll-behavior: contain;
+  }
+  /* No padding on an empty list, or a blank strip shows under "No matches". */
+  .combobox-list[data-empty] {
+    @apply p-0;
+  }
+
+  .combobox-item {
+    @apply grid cursor-default grid-cols-[1rem_1fr] items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none select-none;
+  }
+  .combobox-item[data-highlighted] {
+    @apply bg-accent text-accent-foreground;
+  }
+  .combobox-check {
+    @apply col-start-1 text-xs;
+  }
+  .combobox-label {
+    @apply col-start-2 truncate;
+  }
+
+  .combobox-empty {
+    @apply text-muted-foreground px-3 py-4 text-sm;
+  }
+}

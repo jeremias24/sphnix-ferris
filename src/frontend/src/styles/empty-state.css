@@ -1,0 +1,23 @@
+/*
+ * Empty state - used by src/components/empty-state/EmptyState.tsx.
+ *
+ * Dashed border so it reads as "space waiting for content", not as a card
+ * that failed to load.
+ */
+@layer components {
+  .empty-state {
+    @apply flex flex-col items-center gap-1 rounded-lg border border-dashed px-6 py-10 text-center;
+  }
+  .empty-state-icon {
+    @apply text-muted-foreground mb-2 size-10;
+  }
+  .empty-state-title {
+    @apply font-medium;
+  }
+  .empty-state-description {
+    @apply text-muted-foreground max-w-sm text-sm;
+  }
+  .empty-state-action {
+    @apply mt-3 flex flex-wrap justify-center gap-2;
+  }
+}

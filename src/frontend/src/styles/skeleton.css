@@ -1,0 +1,32 @@
+/*
+ * Skeleton - used by src/components/ui/Skeleton.tsx.
+ *
+ * Base UI ships no skeleton (it only covers parts with behaviour), so this is
+ * ours. A skeleton is a muted block that pulses; its SIZE comes from the call
+ * site (`className="h-4 w-32"`), which is why a utility must win - hence
+ * @layer components like the other files here.
+ *
+ * Animation is skipped for users who ask for reduced motion: the block stays,
+ * only the pulse goes.
+ */
+
+@layer components {
+  .skeleton {
+    @apply bg-muted animate-pulse rounded-md motion-reduce:animate-none;
+  }
+
+  /* One line of text: height of a text-sm line, full width unless overridden. */
+  .skeleton-text {
+    @apply h-4 w-full;
+  }
+
+  .skeleton-circle {
+    @apply rounded-full;
+  }
+
+  /* DataTable placeholder rows - same padding as a real .data-table-row cell,
+     so nothing jumps when the data arrives. */
+  .data-table-skeleton-row > td {
+    @apply px-4 py-3;
+  }
+}

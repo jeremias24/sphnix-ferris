@@ -1,0 +1,74 @@
+/*
+ * Confirmation dialog - used by src/components/confirm-dialog/ConfirmDialog.tsx
+ * (Base UI AlertDialog, rendered in a portal on <body>).
+ *
+ *   .confirm-dialog-backdrop      dimmed page behind
+ *   .confirm-dialog               small centred card, fades + scales in
+ *   .confirm-dialog-icon          round badge; red for tone="danger"
+ *
+ * Animates the same way as form-shell.css: Base UI sets [data-starting-style]
+ * on the first frame and [data-ending-style] while closing, and waits for the
+ * transition before unmounting.
+ *
+ * Same conventions as the other files here: @layer components, @apply for
+ * tokens.
+ */
+@layer components {
+  .confirm-dialog-backdrop {
+    @apply fixed inset-0 z-50 bg-black/40;
+    transition: opacity 150ms ease-out;
+  }
+  .confirm-dialog-backdrop[data-starting-style],
+  .confirm-dialog-backdrop[data-ending-style] {
+    opacity: 0;
+  }
+
+  .confirm-dialog {
+    @apply bg-card text-card-foreground fixed z-50 rounded-lg p-6 shadow-xl outline-none;
+    /* Centred with inset + margin:auto so `transform` is free to animate. */
+    inset: 0;
+    margin: auto;
+    width: min(100% - 2rem, 28rem);
+    height: fit-content;
+    transition:
+      opacity 150ms ease-out,
+      transform 150ms ease-out;
+  }
+  .confirm-dialog[data-starting-style],
+  .confirm-dialog[data-ending-style] {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  /* Icon beside the text on wide screens, above it on a phone. */
+  .confirm-dialog-intro {
+    @apply flex flex-col items-center gap-4 text-center sm:flex-row sm:items-start sm:text-left;
+  }
+  .confirm-dialog-icon {
+    @apply bg-primary/10 text-primary flex size-10 shrink-0 items-center justify-center rounded-full text-lg font-semibold;
+  }
+  .confirm-dialog-danger .confirm-dialog-icon {
+    @apply bg-destructive/10 text-destructive;
+  }
+  .confirm-dialog-title {
+    @apply text-lg font-semibold;
+  }
+  .confirm-dialog-description {
+    @apply text-muted-foreground mt-1 text-sm;
+  }
+
+  /* Stacked full-width on a phone (confirm on top), in a row on wider. */
+  .confirm-dialog-actions {
+    @apply mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .confirm-dialog {
+      transition: opacity 100ms linear;
+    }
+    .confirm-dialog[data-starting-style],
+    .confirm-dialog[data-ending-style] {
+      transform: none;
+    }
+  }
+}

@@ -1,0 +1,25 @@
+# Secrets: every .env stays local. Commit the .env.example files instead.
+.env
+**/.env
+!**/.env.example
+
+# Build output and dependencies
+src/backend/target/
+src/backend/node_modules/
+src/frontend/node_modules/
+src/frontend/dist/
+
+# Laravel for Rust runtime files
+src/backend/storage/app/*
+src/backend/storage/logs/*
+src/backend/storage/framework/*
+!src/backend/storage/**/.gitignore
+!src/backend/storage/**/.gitkeep
+
+# Editors and OS
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+*.swp

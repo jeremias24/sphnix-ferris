@@ -1,0 +1,35 @@
+/*
+ * Status pills - e.g. Active / Inactive / Deleted on the Items table.
+ *
+ *   <span className="badge badge-success">Active</span>
+ *
+ * Same conventions as the other files here: @layer components, @apply for
+ * tokens. Colour is never the only signal - the text says the status too.
+ */
+@layer components {
+  .badge {
+    @apply inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap;
+  }
+  /* Status tokens from index.css - text on its own 10% tint, checked to
+     4.5:1 in both themes. */
+  .badge-success {
+    @apply bg-success/10 text-success;
+  }
+  .badge-muted {
+    @apply bg-muted text-muted-foreground;
+  }
+  .badge-destructive {
+    @apply bg-destructive/10 text-destructive;
+  }
+  /* Pending / needs attention, and neutral information. */
+  .badge-warning {
+    @apply bg-warning/10 text-warning;
+  }
+  .badge-info {
+    @apply bg-info/10 text-info;
+  }
+  /* An icon before the label: decorative, the text carries the meaning. */
+  .badge > svg {
+    @apply -ml-0.5 size-3.5 shrink-0;
+  }
+}

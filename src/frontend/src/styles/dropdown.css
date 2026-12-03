@@ -1,0 +1,73 @@
+/*
+ * Dropdown menu - used by src/components/dropdown/DropdownMenu.tsx, and the
+ * account menu in AppLayout.
+ *
+ * Same conventions as the other files here: @layer components, @apply for
+ * tokens. Hover and keyboard focus share one look (:focus-visible), so
+ * arrow-key users see exactly where they are.
+ */
+@layer components {
+  .dropdown {
+    @apply relative;
+  }
+  .dropdown-trigger {
+    @apply hover:bg-accent flex items-center gap-2 rounded-md px-2 py-1.5 text-sm transition;
+    @apply focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none;
+  }
+  .dropdown-trigger[aria-expanded='true'] {
+    @apply bg-accent;
+  }
+  .dropdown-caret {
+    @apply text-muted-foreground size-3.5 transition-transform;
+  }
+  .dropdown-trigger[aria-expanded='true'] .dropdown-caret {
+    @apply rotate-180;
+  }
+
+  /* Opens under the trigger, right-aligned so it never runs off the right
+     edge of the screen. */
+  .dropdown-menu {
+    @apply bg-card text-card-foreground absolute top-full right-0 z-40 mt-2 min-w-56 rounded-md border p-1 shadow-lg;
+  }
+  .dropdown-header {
+    @apply px-3 py-2 text-sm;
+  }
+  .dropdown-item {
+    @apply flex w-full items-center rounded-sm px-3 py-2 text-left text-sm transition;
+    @apply hover:bg-accent focus-visible:bg-accent focus-visible:outline-none;
+  }
+  /* Leading icon on an item: decorative, the label says it. */
+  .dropdown-item > svg:first-child {
+    @apply text-muted-foreground mr-2 size-4 shrink-0;
+  }
+  .dropdown-label {
+    @apply text-muted-foreground px-3 pt-2 pb-1 text-xs font-medium;
+  }
+  /* Radio item: the tick sits right and shows only on the chosen one. */
+  .dropdown-check {
+    @apply invisible ml-auto size-4;
+  }
+  .dropdown-item[aria-checked='true'] {
+    @apply font-medium;
+  }
+  .dropdown-item[aria-checked='true'] > .dropdown-check {
+    @apply visible;
+  }
+  .dropdown-item-danger > svg:first-child {
+    @apply text-current;
+  }
+  .dropdown-item-danger {
+    @apply text-destructive hover:bg-destructive/10 focus-visible:bg-destructive/10;
+  }
+  .dropdown-separator {
+    @apply bg-border -mx-1 my-1 h-px;
+  }
+
+  /* ── Avatar: initials in a circle (account menu trigger) ──────────────── */
+  .avatar {
+    @apply bg-primary text-primary-foreground inline-flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold;
+  }
+  .avatar-lg {
+    @apply size-14 text-lg;
+  }
+}

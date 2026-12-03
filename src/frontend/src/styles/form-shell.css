@@ -1,0 +1,105 @@
+/*
+ * Modal and drawer form hosts - used by src/components/form-shell/FormShell.tsx
+ * (Base UI Dialog, rendered in a portal on <body>).
+ *
+ *   .form-shell-backdrop                  dimmed page behind
+ *   .form-shell.form-shell-modal          centred, fades + scales in
+ *   .form-shell.form-shell-drawer         right edge, slides in
+ *
+ * ---------------------------------------------------------------------------
+ * How the animation works
+ * ---------------------------------------------------------------------------
+ * Base UI sets two attributes around open and close:
+ *
+ *   [data-starting-style]   the first frame after opening
+ *   [data-ending-style]     while closing, until the transition ends
+ *
+ * So the "hidden" look goes on those two, the resting look is the default,
+ * and a plain `transition` animates between them both ways. Base UI waits
+ * for the transition to finish before unmounting - nothing to time in JS.
+ *
+ * Same conventions as the other files here: @layer components, @apply for
+ * tokens. Header stays put and the body scrolls, so the title and × are
+ * always reachable on a long form.
+ */
+@layer components {
+  /* ── Backdrop ──────────────────────────────────────────────────────────── */
+  .form-shell-backdrop {
+    @apply fixed inset-0 z-50 bg-black/40;
+    transition: opacity 200ms ease-out;
+  }
+  .form-shell-backdrop[data-starting-style],
+  .form-shell-backdrop[data-ending-style] {
+    opacity: 0;
+  }
+
+  /* ── Shared popup ──────────────────────────────────────────────────────── */
+  .form-shell {
+    @apply bg-card text-card-foreground fixed z-50 flex flex-col shadow-xl outline-none;
+  }
+  .form-shell-header {
+    @apply flex shrink-0 items-center justify-between gap-4 border-b px-6 py-4;
+  }
+  .form-shell-title {
+    @apply text-lg font-semibold;
+  }
+  .form-shell-body {
+    @apply flex-1 overflow-y-auto px-6 py-5;
+    /* Scrolling to the end of the form must not scroll the page behind. */
+    overscroll-behavior: contain;
+  }
+  /* Save / Cancel pinned to the bottom of the scroll area, so they are
+     reachable without scrolling past every field. */
+  .form-shell-body .form-actions {
+    @apply bg-card sticky -bottom-5 -mx-6 border-t px-6 py-4;
+  }
+
+  /* ── Modal: fade + slight scale and rise ───────────────────────────────── */
+  .form-shell-modal {
+    @apply rounded-lg;
+    /* Centred with inset + margin:auto rather than translate(-50%, -50%),
+       so `transform` is free for the animation. */
+    inset: 0;
+    margin: auto;
+    width: min(100% - 2rem, 48rem);
+    height: fit-content;
+    max-height: calc(100dvh - 2rem);
+    transition:
+      opacity 200ms ease-out,
+      transform 200ms ease-out;
+  }
+  .form-shell-modal[data-starting-style],
+  .form-shell-modal[data-ending-style] {
+    opacity: 0;
+    transform: translateY(0.5rem) scale(0.96);
+  }
+
+  /* ── Drawer: slide in from the right edge ──────────────────────────────── */
+  .form-shell-drawer {
+    @apply border-l;
+    inset: 0 0 0 auto;
+    height: 100dvh;
+    width: min(100%, 36rem);
+    /* A decelerating curve: fast out of the edge, settling into place. */
+    transition: transform 250ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  .form-shell-drawer[data-starting-style],
+  .form-shell-drawer[data-ending-style] {
+    transform: translateX(100%);
+  }
+
+  /* Users who ask for less motion get a short fade only - no movement. */
+  @media (prefers-reduced-motion: reduce) {
+    .form-shell-modal,
+    .form-shell-drawer {
+      transition: opacity 120ms linear;
+    }
+    .form-shell-modal[data-starting-style],
+    .form-shell-modal[data-ending-style],
+    .form-shell-drawer[data-starting-style],
+    .form-shell-drawer[data-ending-style] {
+      opacity: 0;
+      transform: none;
+    }
+  }
+}
